@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meedia simulaator</title>
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="nav">
+      <div class="tab-bar" id="tab-bar"></div>
+      <div class="mobile-select">
+        <select id="mobile-select"></select>
+      </div>
+      <div class="nav-right">
+        <div class="avatar">ML</div>
+        <span class="chevron">&#8964;</span>
+      </div>
+    </div>
+    <div class="tooltip" id="tooltip"></div>
+  </div>
+
+  <script>
+    const CHANNELS = [
+      'ERR', 'Kõmuportaal', 'Postimees', 'Novosti',
+      'Washington Post', 'Videotube', 'New York Times',
+      'Foreign Policy', 'Fox News', 'Politico', 'Fakebook'
+    ];
+
+    const ACTIVE_W = 140;
+    const MAX_W = 180;
+
+    const tabBar = document.getElementById('tab-bar');
+    const tooltip = document.getElementById('tooltip');
+    const mobileSelect = document.getElementById('mobile-select');
+
+    let activeIdx = 0;
+
+    CHANNELS.forEach((name, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = name;
+      mobileSelect.appendChild(opt);
+    });
+
+    mobileSelect.addEventListener('change', () => {
+      activeIdx = +mobileSelect.value;
+      render();
+    });
+
+    function render() {
+      tabBar.innerHTML = '';
+      tooltip.style.display = 'none';
+      mobileSelect.value = activeIdx;
+
+      const BAR_W = tabBar.offsetWidth;
+      const nonActiveCount = CHANNELS.length - 1;
+      const remainingW = BAR_W - ACTIVE_W;
+      const tabW = nonActiveCount > 0
+        ? Math.min(MAX_W, Math.floor(remainingW / nonActiveCount))
+        : MAX_W;
+      const isCropped = tabW < 80;
+
+      CHANNELS.forEach((name, i) => {
+        const isActive = i === activeIdx;
+        const tab = document.createElement('div');
+        tab.className = 'tab' + (isActive ? ' active' : '');
+        if (!isActive) tab.style.width = tabW + 'px';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'tab-label';
+        lbl.textContent = name;
+        tab.appendChild(lbl);
+
+        if (!isActive && isCropped) {
+          tab.addEventListener('mouseenter', () => {
+            const rect = tab.getBoundingClientRect();
+            const wrapRect = tab.closest('.wrap').getBoundingClientRect();
+            tooltip.textContent = name;
+            tooltip.style.display = 'block';
+            tooltip.style.left = (rect.left - wrapRect.left) + 'px';
+          });
+          tab.addEventListener('mouseleave', () => {
+            tooltip.style.display = 'none';
+          });
+        }
+
+        if (!isActive) {
+          tab.addEventListener('click', () => {
+            activeIdx = i;
+            render();
+          });
+        }
+
+        tabBar.appendChild(tab);
+      });
+    }
+
+    window.addEventListener('resize', render);
+    render();
+  </script>
+
+</body>
+</html>

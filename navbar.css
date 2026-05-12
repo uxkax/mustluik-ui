@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #111;
+}
+
+.wrap {
+  position: relative;
+}
+
+.nav {
+  display: flex;
+  align-items: stretch;
+  background: #1a1a1a;
+  height: 44px;
+  user-select: none;
+}
+
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #aaa;
+  border-right: 0.5px solid #333;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.15s;
+}
+
+.tab:hover {
+  background: #2a2a2a;
+  color: #ddd;
+}
+
+.tab.active {
+  background: #fff;
+  color: #111;
+  flex: 0 0 140px;
+  font-weight: 500;
+}
+
+.tab-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  min-width: 44px;
+  min-height: 44px;
+  border-left: 0.5px solid #333;
+  cursor: pointer;
+}
+
+.nav-right:hover {
+  background: #2a2a2a;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.chevron {
+  color: #666;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tooltip {
+  position: absolute;
+  top: 48px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  display: none;
+  border: 0.5px solid #444;
+  z-index: 99;
+}
+
+.mobile-select {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .tab-bar {
+    display: none;
+  }
+
+  .mobile-select {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  .mobile-select select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .mobile-select select option {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .nav-right {
+    padding: 0 12px;
+    min-width: 56px;
+  }
+}
